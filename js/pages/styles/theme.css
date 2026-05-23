@@ -1,0 +1,125 @@
+:root{
+  --bg: #0b1220;
+  --panel: rgba(255,255,255,.06);
+  --panel2: rgba(255,255,255,.09);
+  --border: rgba(255,255,255,.10);
+  --text: rgba(255,255,255,.92);
+  --muted: rgba(255,255,255,.65);
+
+  --primary: #3b82f6;
+  --primary2:#2563eb;
+  --success:#22c55e;
+  --warn:#f59e0b;
+  --danger:#ef4444;
+
+  --r: 18px;
+  --shadow: 0 20px 60px rgba(0,0,0,.40);
+  --shadow2: 0 10px 30px rgba(0,0,0,.35);
+}
+
+/* Background */
+html,body{height:100%}
+body{
+  background:
+    radial-gradient(1200px 600px at 15% 10%, rgba(59,130,246,.20), transparent 60%),
+    radial-gradient(900px 500px at 85% 20%, rgba(34,197,94,.14), transparent 60%),
+    radial-gradient(900px 500px at 50% 90%, rgba(245,158,11,.10), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+}
+
+/* Nice scroll */
+*{scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.25) transparent;}
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:999px}
+*::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.26)}
+
+/* Panels / cards */
+.ui-card{
+  background: linear-gradient(180deg, var(--panel2), var(--panel));
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  box-shadow: var(--shadow2);
+  backdrop-filter: blur(14px);
+}
+.ui-card:hover{transform: translateY(-1px); box-shadow: var(--shadow); transition:.25s}
+
+/* Buttons */
+.ui-btn{
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.06);
+  color: var(--text);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-weight: 600;
+  transition: .2s;
+}
+.ui-btn:hover{background: rgba(255,255,255,.10); transform: translateY(-1px)}
+.ui-btn:active{transform: translateY(0)}
+.ui-btn-primary{
+  border-color: rgba(59,130,246,.35);
+  background: linear-gradient(180deg, rgba(59,130,246,.95), rgba(37,99,235,.95));
+  box-shadow: 0 14px 30px rgba(59,130,246,.25);
+}
+.ui-btn-primary:hover{filter: brightness(1.06)}
+.ui-btn-danger{
+  border-color: rgba(239,68,68,.35);
+  background: linear-gradient(180deg, rgba(239,68,68,.95), rgba(220,38,38,.95));
+  box-shadow: 0 14px 30px rgba(239,68,68,.18);
+}
+
+/* Inputs */
+.ui-input, .ui-select{
+  width:100%;
+  background: rgba(255,255,255,.06);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  outline: none;
+  transition:.2s;
+}
+.ui-input::placeholder{color: rgba(255,255,255,.45)}
+.ui-input:focus, .ui-select:focus{
+  border-color: rgba(59,130,246,.55);
+  box-shadow: 0 0 0 4px rgba(59,130,246,.18);
+}
+
+/* Table */
+.ui-table{width:100%; border-collapse: separate; border-spacing: 0}
+.ui-th{
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: 12px;
+  color: rgba(255,255,255,.70);
+  padding: 16px 18px;
+}
+.ui-td{
+  padding: 16px 18px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  color: rgba(255,255,255,.88);
+}
+.ui-tr:hover{background: rgba(255,255,255,.04)}
+
+/* Badge */
+.ui-badge{
+  display:inline-flex; align-items:center; gap:8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.06);
+  color: rgba(255,255,255,.86);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+/* Modal */
+.ui-backdrop{background: rgba(0,0,0,.55); backdrop-filter: blur(10px)}
+.ui-modal{border-radius: 22px}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0; transform:translateY(8px)}to{opacity:1; transform:translateY(0)}}
+@keyframes pop{from{opacity:0; transform:scale(.98)}to{opacity:1; transform:scale(1)}}
+.animate-fadeUp{animation: fadeUp .25s ease-out}
+.animate-pop{animation: pop .18s ease-out}
